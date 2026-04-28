@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Un-ignore the scripts directory and its contents
+!scripts/
+!scripts/**
+
+# Un-ignore the .gitignore file itself
+!.gitignore

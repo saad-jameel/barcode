@@ -1,3 +1,6 @@
+## This scripts crops the barcode and apply AI-based techniques to enhance the image
+
+
 import cv2
 import os
 import sys
@@ -69,7 +72,7 @@ def process_single_crop(crop_img, out_dir):
     return None
 
 def main():
-    input_path = "rawData/input_decoded.jpeg"
+    input_path = "rawData/testing2.jpg"
     output_folder = "complete_image_decode"
     os.makedirs(output_folder, exist_ok=True)
     

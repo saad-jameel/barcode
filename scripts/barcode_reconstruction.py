@@ -1,3 +1,7 @@
+## Tried to construct a deblurring algorithm based on the paper entropic blind deblurring
+## by Saad Jameel
+
+
 import numpy as np
 from scipy.optimize import minimize
 from scipy.signal import fftconvolve
@@ -160,7 +164,7 @@ def entropic_blind_deblurring(b, rho, alpha=100000, beta=100000, max_inner_iters
 if __name__ == "__main__":
     # 1. Load your image in grayscale mode (0)
     # CHANGE THIS to the actual file name/path of your image!
-    image_path = "option1_results_ss/4_morphological_cleanup.png" 
+    image_path = "rawData/testing2.jpg" 
     
     img = cv2.imread(image_path, 0)
     

@@ -1,3 +1,10 @@
+## This file is used to test different barcode reading models on an image.
+## Barcode image is converted into multiple variants and tested on all models.
+## Each model has multiple checks to prevent from crash
+
+## Developed by: Saad Jameel
+## Email: saadjamil1998@gmail.com
+
 import cv2
 import numpy as np
 import os
@@ -99,25 +106,8 @@ def test_all_readers(img_path, output_dir):
     else:
         log_result("  -> Failed  | ZXing-C++ could not read the barcode.")
 
-    # --- 3. OpenCV QR Detector (QR codes only) ---
-    log_result("\n[Model 3] OpenCV QRCodeDetector (QR codes only):")
-    qr_detector = cv2.QRCodeDetector()
-    data = ""
-    source = ""
-    for label, variant in variants:
-        data, pts, _ = qr_detector.detectAndDecode(variant)
-        if data:
-            source = label
-            break
-    if data:
-        if source != "original":
-            log_result(f"  (detected on {source} image)")
-        log_result(f"  -> Success | Format: QR_CODE | Data: {data}")
-    else:
-        log_result("  -> Failed  | OpenCV QRCodeDetector could not read the barcode.")
-
-    # --- 4. OpenCV Barcode Detector ---
-    log_result("\n[Model 4] OpenCV BarcodeDetector:")
+    # --- 3. OpenCV Barcode Detector ---
+    log_result("\n[Model 3] OpenCV BarcodeDetector:")
     try:
         bd = cv2.barcode.BarcodeDetector()
         found = False

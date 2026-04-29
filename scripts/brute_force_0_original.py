@@ -1,3 +1,5 @@
+## This code apply brute force for testing the barcode decodability
+
 import cv2
 import numpy as np
 import os
@@ -17,7 +19,7 @@ def scan_image(img):
     return None
 
 def brute_force_decode():
-    img_path = "option1_results_ss/0_original.png"
+    img_path = "rawData/decoded1_ss.png"
     img_gray = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
     if img_gray is None:
         print("Failed to load image.")
@@ -25,9 +27,7 @@ def brute_force_decode():
         
     print("Starting brute force on 0_original.png...")
     
-    # Optional hardcoded crop to isolate barcode perfectly
-    # 0_original.png is 535x317. The barcode is roughly from x=50 to 450, y=30 to 220.
-    # We will try both the whole image and a centered crop.
+    
     h, w = img_gray.shape
     crop_gray = img_gray[30:230, 20:480]
     
@@ -69,6 +69,7 @@ def brute_force_decode():
                     print(f"[SUCCESS] 1D Signal {sig_idx} INVERTED adaptive_thresh(block={block_size}, C={C}) -> {res}")
                     cv2.imwrite("0_original_SUCCESS.png", inv)
                     return
+    print("[FAILED] 1D Signal peak analysis exhausted.")
 
     # 2. Bruteforce Morphology on 2D image
     print("-> Trying 2D Morphology bruteforce...")
